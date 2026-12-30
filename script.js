@@ -1,5 +1,6 @@
 const container = document.querySelector(".container");
 let eraserEnabled = false;
+let drawMode = "hover";
 
 function CreateGrid(number){
     container.innerHTML = "";
@@ -17,7 +18,20 @@ function AddHoverEvents(){
 const blobs = document.querySelectorAll(".blob");
 
 blobs.forEach(blob => {
-        blob.addEventListener("mouseover",() =>{
+        blob.addEventListener("mouseover", () => {
+            if(drawMode === "hover"){
+                DrawBlob(blob);
+            }
+        });
+        blob.addEventListener("click", () => {
+            if(drawMode === "click"){
+                DrawBlob(blob);
+            }
+        });
+    });
+}
+
+function DrawBlob(blob){
             if(eraserEnabled){
                 blob.style.backgroundColor = "#FFFFFF";
                 blob.style.opacity = 0;
@@ -35,10 +49,6 @@ blobs.forEach(blob => {
                     blob.style.opacity = Math.min(1,currentOpacity + 0.05);
                 }
             }
-            
-        })
-    
-    })
 }
 const sizeLabel = document.getElementById("grid-size");
 const slider = document.querySelector(".range");
@@ -61,5 +71,18 @@ eraserButton.addEventListener("click", () => {
     eraserEnabled = !eraserEnabled;
     eraserButton.style.backgroundColor = eraserEnabled ? "#333333" : "#EEEEEE";
     eraserButton.style.color = eraserEnabled ? "#FFFFFF" : "#333333";
-    // eraserButton.setAttribute("aria-pressed", String(eraserEnabled));
+        // eraserButton.setAttribute("aria-pressed", String(eraserEnabled));
+});
+
+const hoverModeButton = document.querySelector("#hover-mode");
+const clickModeButton = document.querySelector("#click-mode");
+hoverModeButton.addEventListener("click", () => {
+    drawMode = "hover";
+    hoverModeButton.classList.add("active");
+    clickModeButton.classList.remove("active");
+});
+clickModeButton.addEventListener("click", () => {
+    drawMode = "click";
+    clickModeButton.classList.add("active");
+    hoverModeButton.classList.remove("active");
 });

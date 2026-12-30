@@ -52,7 +52,8 @@ body{
     margin-top: -10px;
 }
 .clear-button,
-.eraser-button{
+.eraser-button,
+.mode-button{
     margin-top: 12px;
     padding: 8px 10px;
     font-family: inherit;
@@ -65,6 +66,13 @@ body{
 }
 .eraser-button{
     margin-top: 8px;
+}
+.mode-button{
+    margin-top: 8px;
+}
+.mode-button.active{
+    background-color: #333333;
+    color: #FFFFFF;
 }
 #Grid{
     font-size: 14px;
