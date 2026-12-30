@@ -1,4 +1,6 @@
 const container = document.querySelector(".container");
+let eraserEnabled = false;
+
 function CreateGrid(number){
     container.innerHTML = "";
     const blobSize = 320/number;
@@ -16,6 +18,12 @@ const blobs = document.querySelectorAll(".blob");
 
 blobs.forEach(blob => {
         blob.addEventListener("mouseover",() =>{
+            if(eraserEnabled){
+                blob.style.backgroundColor = "#FFFFFF";
+                blob.style.opacity = 0;
+                return;
+            }
+
             if(getComputedStyle(blob).backgroundColor === "rgb(255, 255, 255)"){
                  blob.style.opacity = 0.25;
             const randomColor = Math.floor(Math.random() * 16777215).toString(16);
@@ -48,3 +56,10 @@ clearButton.addEventListener("click", () => {
     AddHoverEvents();
 });
 
+const eraserButton = document.querySelector(".eraser-button");
+eraserButton.addEventListener("click", () => {
+    eraserEnabled = !eraserEnabled;
+    eraserButton.style.backgroundColor = eraserEnabled ? "#333333" : "#EEEEEE";
+    eraserButton.style.color = eraserEnabled ? "#FFFFFF" : "#333333";
+    // eraserButton.setAttribute("aria-pressed", String(eraserEnabled));
+});

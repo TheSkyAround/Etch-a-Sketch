@@ -14,7 +14,7 @@
 }
 body{
     background-color: #EEEEEE;
-    font-family: "Retro", sans-serif;
+    font-family: "Retro",sans-serif;
     color:#333333;
     font-size: 25px;
     display: flex;
@@ -51,7 +51,8 @@ body{
    width: 125px;
    margin-top: -10px;
 }
-.clear-button{
+.clear-button,
+.eraser-button{
     margin-top: 12px;
     padding: 8px 10px;
     font-family: inherit;
@@ -61,6 +62,9 @@ body{
     border: 2px solid #333333;
     cursor: pointer;
     border-radius: 6px;
+}
+.eraser-button{
+    margin-top: 8px;
 }
 #Grid{
     font-size: 14px;
