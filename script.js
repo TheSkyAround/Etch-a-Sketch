@@ -42,3 +42,9 @@ slider.addEventListener("input",() => {
     
 })
 
+const clearButton = document.querySelector(".clear-button");
+clearButton.addEventListener("click", () => {
+    CreateGrid(Number(slider.value));
+    AddHoverEvents();
+});
+

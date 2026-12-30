@@ -51,6 +51,17 @@ body{
    width: 125px;
    margin-top: -10px;
 }
+.clear-button{
+    margin-top: 12px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 10px;
+    color: inherit;
+    background-color: #EEEEEE;
+    border: 2px solid #333333;
+    cursor: pointer;
+    border-radius: 6px;
+}
 #Grid{
     font-size: 14px;
     margin-bottom: -5px;
