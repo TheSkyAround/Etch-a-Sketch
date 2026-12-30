@@ -3,12 +3,12 @@ let eraserEnabled = false;
 
 function CreateGrid(number){
     container.innerHTML = "";
-    const blobSize = 320/number;
+    const blobSize = 520/number;
     for(let i = 0 ; i < number * number ; i++){
         const blob = document.createElement("div");
         blob.classList.add("blob")
         blob.style.height = `${blobSize}px`;
-        blob.style.width =`${blobSize}px`;
+        blob.style.width = `${blobSize}px`;
         container.appendChild(blob);
     }
 }CreateGrid(16);
