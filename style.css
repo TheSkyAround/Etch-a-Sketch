@@ -53,7 +53,8 @@ body{
 }
 .clear-button,
 .eraser-button,
-.mode-button{
+.mode-button,
+.color-mode-button{
     margin-top: 12px;
     padding: 8px 10px;
     font-family: inherit;
@@ -70,11 +71,40 @@ body{
 .mode-button{
     margin-top: 8px;
 }
-.mode-button.active{
+.color-mode-button{
+    margin-top: 8px;
+}
+.mode-button.active,
+.color-mode-button.active{
     background-color: #333333;
     color: #FFFFFF;
+}
+#color-picker{
+    width: 40px;
+    height: 40px;
+    margin-top: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    overflow: hidden;
+}
+#color-picker::-webkit-color-swatch-wrapper{
+    padding: 0;
+}
+#color-picker::-webkit-color-swatch,
+#color-picker::-moz-color-swatch{
+    border: none;
+    border-radius: 50%;
 }
 #Grid{
     font-size: 14px;
     margin-bottom: -5px;
+}
+.coloring-methods{
+    display:flex;
+    gap:40px;
+    margin-top: 10px;
+    margin-bottom: 10px;
 }

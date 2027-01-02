@@ -9,11 +9,18 @@
 </head>
 <body>
     <div class ="dragger">
+        <div class ="color-types">
+            <button type="button" class="color-mode-button active" id="rainbow-mode">Rainbow</button>
+            <button type="button" class="color-mode-button" id="single-color-mode">Single Color</button>
+        </div>
         <p id="Grid">Grid size</p>
         <p id="grid-size">16X16</p>
         <input type="range" class="range" min="1" max="100" value="16">
-        <button type="button" class="mode-button active" id="hover-mode">Hover</button>
-        <button type="button" class="mode-button" id="click-mode">Click</button>
+        <div class ="coloring-methods">
+            <button type="button" class="mode-button active " id="hover-mode">Hover</button>
+            <button type="button" class="mode-button" id="click-mode">Click</button>      
+        </div>    
+        <input type="color" id="color-picker" value="#000000" aria-label="Choose drawing color">
         <button type="button" class="clear-button">Clear</button>
         <button type="button" class="eraser-button">Eraser</button>
 

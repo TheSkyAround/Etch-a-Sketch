@@ -1,6 +1,9 @@
 const container = document.querySelector(".container");
 let eraserEnabled = false;
 let drawMode = "hover";
+let colorMode = "rainbow";
+const colorPicker = document.querySelector("#color-picker");
+colorPicker.style.display = "none";
 
 function CreateGrid(number){
     container.innerHTML = "";
@@ -39,9 +42,14 @@ function DrawBlob(blob){
             }
 
             if(getComputedStyle(blob).backgroundColor === "rgb(255, 255, 255)"){
-                 blob.style.opacity = 0.25;
-            const randomColor = Math.floor(Math.random() * 16777215).toString(16);
-            blob.style.backgroundColor = `#${randomColor.padStart(6, "0")}`;
+                blob.style.opacity = 0.25;
+                if(colorMode === "rainbow"){
+                    const randomColor = Math.floor(Math.random() * 16777215).toString(16);
+                    blob.style.backgroundColor = `#${randomColor.padStart(6, "0")}`;
+                }
+                else{
+                    blob.style.backgroundColor = colorPicker.value;
+                }
             }
             else{
                 let currentOpacity = Number(blob.style.opacity);
@@ -71,7 +79,6 @@ eraserButton.addEventListener("click", () => {
     eraserEnabled = !eraserEnabled;
     eraserButton.style.backgroundColor = eraserEnabled ? "#333333" : "#EEEEEE";
     eraserButton.style.color = eraserEnabled ? "#FFFFFF" : "#333333";
-        // eraserButton.setAttribute("aria-pressed", String(eraserEnabled));
 });
 
 const hoverModeButton = document.querySelector("#hover-mode");
@@ -85,4 +92,19 @@ clickModeButton.addEventListener("click", () => {
     drawMode = "click";
     clickModeButton.classList.add("active");
     hoverModeButton.classList.remove("active");
+});
+
+const rainbowModeButton = document.querySelector("#rainbow-mode");
+const singleColorModeButton = document.querySelector("#single-color-mode");
+rainbowModeButton.addEventListener("click", () => {
+    colorMode = "rainbow";
+    colorPicker.style.display = "none";
+    rainbowModeButton.classList.add("active");
+    singleColorModeButton.classList.remove("active");
+});
+singleColorModeButton.addEventListener("click", () => {
+    colorMode = "single";
+    colorPicker.style.display = "block";
+    singleColorModeButton.classList.add("active");
+    rainbowModeButton.classList.remove("active");
 });
