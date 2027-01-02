@@ -2,8 +2,12 @@ const container = document.querySelector(".container");
 let eraserEnabled = false;
 let drawMode = "hover";
 let colorMode = "rainbow";
+let mouseDown = false;
 const colorPicker = document.querySelector("#color-picker");
 colorPicker.style.display = "none";
+document.addEventListener("mouseup", () => {
+    mouseDown = false;
+});
 
 function CreateGrid(number){
     container.innerHTML = "";
@@ -25,10 +29,15 @@ blobs.forEach(blob => {
             if(drawMode === "hover"){
                 DrawBlob(blob);
             }
-        });
-        blob.addEventListener("click", () => {
-            if(drawMode === "click"){
+            else if(mouseDown){
                 DrawBlob(blob);
+            }
+        });
+        blob.addEventListener("mousedown", (event) => {
+            if(drawMode === "click"){
+                mouseDown = true;
+                DrawBlob(blob);
+                event.preventDefault();
             }
         });
     });
